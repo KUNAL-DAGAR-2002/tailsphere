@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <style>
+        .user_input { background:#d1e7dd; padding:8px; margin:5px; border-radius:8px; text-align:right; }
+        .ai_output { background:#f8d7da; padding:8px; margin:5px; border-radius:8px; text-align:left; }
+        form { display:flex; gap:8px; margin-top:10px; }
+        input { flex:1; padding:8px; }
+    </style>
+</head>
+<body>
+    <div class="chatbox">
+        {% if users and ai %}
+            {% for i in range(users|length) %}
+                <div class="user_input">{{ users[i] }}</div>
+                <div class="ai_output">{{ ai[i]|safe }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <form action="{{ url_for('#') }}" method="post">
+        <input type="text" name="user_input" id="user_input" placeholder="What's in your mind">
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

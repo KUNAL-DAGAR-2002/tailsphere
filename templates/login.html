@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Tailsphere</title>
+    <link rel="stylesheet" href="{{url_for('static', filename = "login_style.css")}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='wtl.png') }}" alt="Tailsphere Logo" width="175" height="175">
+            </div>
+            <h1>Welcome to Tailsphere</h1>
+            <p class="subtitle">Your Premium Pet Care Assistant</p>
+
+            <form action = "{{url_for('login')}}" method = "post">
+                <div class="input-group">
+                    <label for="email">No Passwords Are Required!</label>
+                    <div class="input-field">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name = "email" placeholder="Just enter your mail to get started">
+                    </div>
+                </div>
+
+                <button type="submit" class="sign-in-button">Sign In</button>
+            </form>
+        </div>
+
+        <div class="promo-card">
+            <div class="promo-content">
+                <div class="promo-logo">
+                    <img src="{{ url_for('static', filename='whitelogo-1.png') }}" alt="Tailsphere Logo" width="200" height="200">
+                </div>
+                <h2>Tailsphere -<br>Your Pet Care<br>Assistant</h2>
+                <p>Because every tail<br>deserves care.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

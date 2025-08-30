@@ -1,0 +1,10 @@
+langchain
+langchain_community
+langchain_groq
+python-dotenv
+flask
+langchain_core
+mysql-connector-python
+mysql
+transformers
+markdown
