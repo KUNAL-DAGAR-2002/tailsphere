@@ -4,6 +4,11 @@ import mysql.connector
 from chatBot.general_qna import general_questions
 import markdown
 from dotenv import load_dotenv
+import random
+
+
+id_min = 1000
+id_max = 9999
 
 
 host = os.getenv("host")
@@ -27,42 +32,42 @@ conn = mysql.connector.connect(
 app = Flask(__name__)
 app.secret_key = "This is the secret key"
 
-@app.route("/login-page")
-def login_page():
-    if 'email' in session:
-        return redirect(url_for('index'))
-    return render_template("login.html")
+# @app.route("/login-page")
+# def login_page():
+#     if 'email' in session:
+#         return redirect(url_for('index'))
+#     return render_template("login.html")
 
-@app.route("/login", methods = ['POST'])
-def login():
+# @app.route("/login", methods = ['POST'])
+# def login():
 
-    email_id = request.form.get("email")
+#     email_id = request.form.get("email")
     
 
-    cursor = conn.cursor()
-    query = "SELECT * FROM customers"
-    cursor.execute(query)
+#     cursor = conn.cursor()
+#     query = "SELECT * FROM customers"
+#     cursor.execute(query)
     
 
-    result = cursor.fetchall()
-    cursor.close()
-    emails = []
-    for i in result:
-        emails.append(i[0])
+#     result = cursor.fetchall()
+#     cursor.close()
+#     emails = []
+#     for i in result:
+#         emails.append(i[0])
     
-    if email_id in emails:
-        session['email'] = email_id
-        return redirect(url_for('index'))
+#     if email_id in emails:
+#         session['email'] = email_id
+#         return redirect(url_for('index'))
 
-    else:
-        cursor = conn.cursor()
-        query = "INSERT INTO customers (email_id) VALUES (%s)"
-        cursor.execute(query,(email_id,))
-        conn.commit()
+#     else:
+#         cursor = conn.cursor()
+#         query = "INSERT INTO customers (email_id) VALUES (%s)"
+#         cursor.execute(query,(email_id,))
+#         conn.commit()
 
 
-        session['email'] = email_id
-        return redirect(url_for('index'))
+#         session['email'] = email_id
+#         return redirect(url_for('index'))
 
     
 
@@ -70,24 +75,25 @@ def login():
 @app.route("/")
 def index():
     # set the session only inside a request
-    if 'email' not in session:
+    if 'session_id' not in session:
+        session['session_id'] = random.randint(id_min, id_max)
         session['user_input'] = []
         session['ai'] = []
     
 
-        return redirect(url_for('login_page'))
+        return redirect(url_for('index'))
     
     else:
-        return render_template("index.html",users = session['email'], ai = session['ai'])
+        return render_template("index.html",users = session['session_id'], ai = session['ai'])
 
 
 from flask import jsonify
 
 @app.route("/get-recommendations", methods=['POST'])
 def recommendations():
-    if 'email' in session:
+    if 'session_id' in session:
         user_input = request.form.get("user_input")
-        answer = general_questions(user_input=user_input, session_id=session['email'])
+        answer = general_questions(user_input=user_input, session_id=session['session_id'])
         formatted_answer = markdown.markdown(answer)
 
         # Save in session
